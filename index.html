@@ -852,10 +852,6 @@
                 <h2>Afiliación al Programa de Biorremediación y Rescate de Oro</h2>
                 <p class="panel__lead">Registra un sitio con riesgo considerable/alto para acceder al paquete técnico U-101 + SBR + Trampa de Azufre financiado con la recuperación del oro residual en las colas.</p>
               </div>
-              <div class="bio-subtabs" role="tablist" aria-label="Secciones de biorremediación">
-                <button type="button" class="bio-subtab is-active" data-bio-sub="sencilla" id="btnBioSubSencilla">1. Guía Visual (4 Pasos)</button>
-                <button type="button" class="bio-subtab" data-bio-sub="tecnica" id="btnBioSubTecnica">2. Simulador PFD &amp; Balance</button>
-              </div>
             </div>
 
             <form class="save-form" id="affiliationForm" style="margin-top:0;padding-top:0;border-top:0">
@@ -872,12 +868,8 @@
                 <input type="text" id="affContact" placeholder="Ej. +591 7XXXXXXX" required maxlength="40" />
               </div>
               <div class="field">
-                <label for="affModel">Modalidad de Tecnología Limpia</label>
-                <select id="affModel">
-                  <option value="Autofinanciada con Oro Residual (U-101 + SBR + Azufre)">Autofinanciada con Oro Residual (U-101 + SBR + Azufre)</option>
-                  <option value="Alianza Cooperativa + Fondo Ambiental (SBR Modular)">Alianza Cooperativa + Fondo Ambiental (SBR Modular)</option>
-                  <option value="Piloto Comunitario de Validación en Campo">Piloto Comunitario de Validación en Campo</option>
-                </select>
+                <label for="affEmail">Correo Electrónico</label>
+                <input type="email" id="affEmail" placeholder="Ej. cooperativa@ejemplo.com" required maxlength="100" />
               </div>
               <div class="field field--full">
                 <button type="submit" class="btn btn--gold">
@@ -892,6 +884,17 @@
               <div class="affiliated-list" id="affiliatedList"></div>
             </div>
           </article>
+
+          <!-- Selector de Vista: Guía Visual vs Simulador PFD (después del formulario de afiliación) -->
+          <div class="toolbar">
+            <div>
+              <h3>Ruta Técnica del Programa (Reto 4.2)</h3>
+            </div>
+            <div class="bio-subtabs" role="tablist" aria-label="Secciones de biorremediación">
+              <button type="button" class="bio-subtab is-active" data-bio-sub="sencilla" id="btnBioSubSencilla">1. Guía Visual (4 Pasos)</button>
+              <button type="button" class="bio-subtab" data-bio-sub="tecnica" id="btnBioSubTecnica">2. Simulador PFD &amp; Balance</button>
+            </div>
+          </div>
 
           <!-- ===== SUB-VISTA BIO 1: GUÍA VISUAL DINÁMICA (4 PASOS + COMPARADOR) ===== -->
           <div id="bioSubSencilla" class="view is-active">
@@ -1383,6 +1386,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

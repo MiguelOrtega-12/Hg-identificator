@@ -400,7 +400,7 @@
     affSiteSelect: document.getElementById('affSiteSelect'),
     affCoopName: document.getElementById('affCoopName'),
     affContact: document.getElementById('affContact'),
-    affModel: document.getElementById('affModel'),
+    affEmail: document.getElementById('affEmail'),
     affiliatedListWrap: document.getElementById('affiliatedListWrap'),
     affiliatedList: document.getElementById('affiliatedList'),
 
@@ -1593,7 +1593,7 @@
         <div class="affiliated-item">
           <div>
             <strong>${escapeHtml(a.folio)} · ${escapeHtml(a.siteLocation)}</strong>
-            <div class="small muted">${escapeHtml(a.coopName)} (${escapeHtml(a.contact)}) — ${escapeHtml(a.model)}</div>
+            <div class="small muted">${escapeHtml(a.coopName)} (${escapeHtml(a.contact)})${a.email ? ` · ${escapeHtml(a.email)}` : ''}</div>
           </div>
           <span class="tag tag--gold">Oro neto: ${fmtUsd(a.netGoldGainUsd)}</span>
         </div>
@@ -1607,9 +1607,9 @@
     const siteId = dom.affSiteSelect.value;
     const coopName = dom.affCoopName.value.trim();
     const contact = dom.affContact.value.trim();
-    const model = dom.affModel.value;
-    if (!coopName || !contact) {
-      showToast('Completa el nombre de la cooperativa y el contacto.');
+    const email = dom.affEmail.value.trim();
+    if (!coopName || !contact || !email) {
+      showToast('Completa cooperativa, teléfono y correo electrónico.');
       return;
     }
 
@@ -1625,12 +1625,13 @@
       netGoldGainUsd: site ? site.netGoldGainUsd : 0,
       coopName,
       contact,
-      model,
+      email,
     });
 
     persistAffiliations();
     dom.affCoopName.value = '';
     dom.affContact.value = '';
+    dom.affEmail.value = '';
     renderAffiliationUI(siteId);
     renderMatricesView();
     renderPrioritiesView();
