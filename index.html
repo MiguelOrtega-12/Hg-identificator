@@ -4,51 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1F1D1A" />
-  <meta name="description" content="HgSense AgNPs — Sistema portátil de colorimetría digital con nanopartículas de plata para tamizaje de Hg²⁺ (Nivel 1) y especiación UV-C de metilmercurio CH₃Hg⁺ (Nivel 2)." />
+  <meta name="description" content="HgSense AgNPs — Colorimetría portátil de Hg²⁺ y CH₃Hg⁺ con estimación de volumen contaminado, Matriz de Riesgos 3×3 y Ranking de Sitios Prioritarios." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HgSense AgNPs" />
-  <title>HgSense AgNPs — Monitoreo Portátil de Mercurio</title>
+  <title>HgSense AgNPs — Monitoreo, Riesgos y Priorización de Mercurio</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231F1D1A'/%3E%3Crect x='8' y='8' width='48' height='48' rx='3' fill='%23B07D14'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%231F1D1A'%3EHg%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22HgSense%20AgNPs%22%2C%22short_name%22%3A%22HgSense%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F3EFE7%22%2C%22theme_color%22%3A%22%231F1D1A%22%7D" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#mainContent">Saltar al contenido principal</a>
 
   <div class="app">
-    <!-- ==================== BARRA LATERAL INSTITUCIONAL ==================== -->
+    <!-- ==================== BARRA LATERAL / BARRA INFERIOR MÓVIL (3 TABS) ==================== -->
     <aside class="side" aria-label="Navegación principal">
       <div class="brand">
         <div class="brand__mark" aria-hidden="true">Hg</div>
         <div>
           <div class="brand__name">HgSense AgNPs</div>
-          <div class="brand__tag">Colorimetría de Campo • Bolivia</div>
+          <div class="brand__tag">Colorimetría y Riesgo • Bolivia</div>
         </div>
       </div>
 
       <nav class="nav">
         <a href="#medicion" class="is-active" data-view="measure" id="navMeasure">
           <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2a1 1 0 00-.707 1.707L7 4.414v3.758a1 1 0 01-.293.707l-4 4C.817 14.769 2.156 18 4.828 18h10.343c2.673 0 4.012-3.231 2.122-5.121l-4-4A1 1 0 0113 8.172V4.414l.707-.707A1 1 0 0013 2H7zm2 6.172V4h2v4.172a3 3 0 00.879 2.12l1.027 1.028a4 4 0 00-2.171.102l-.47.156a4 4 0 01-2.53 0l-.563-.187a1.993 1.993 0 00-.114-.035l1.063-1.063A3 3 0 009 8.172z" clip-rule="evenodd"/></svg>
-          <span>Medición Guiada</span>
+          <span>Medición</span>
         </a>
-        <a href="#historial" data-view="history" id="navHistory">
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
-          <span>Historial y CSV</span>
-          <span class="nav-count" id="historyCountBadge">4</span>
+        <a href="#matriz-riesgos" data-view="risks" id="navRisks">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>Matriz de Riesgos</span>
         </a>
-        <a href="#protocolo" data-view="protocol" id="navProtocol">
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
-          <span>Calibración y EPP</span>
+        <a href="#prioritarios" data-view="priorities" id="navPriorities">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7zm-3 1a1 1 0 10-2 0v3a1 1 0 102 0V8zM8 9a1 1 0 00-2 0v2a1 1 0 102 0V9z" clip-rule="evenodd"/></svg>
+          <span>Prioritarios</span>
+          <span class="nav-count" id="sitesCountBadge">4</span>
         </a>
       </nav>
 
       <div class="side__foot">
         <span class="readonly">● Offline • Sin Backend</span>
-        <span>Normativa: NB 512 / Ley 1333 RMCH / CCME</span>
-        <span>Calibración AgNPs: R² = 0.992</span>
+        <span>NB 512 / Ley 1333 RMCH / CCME</span>
+        <span>AgNPs Calibración: R² = 0.992</span>
       </div>
     </aside>
 
@@ -56,17 +56,27 @@
     <div class="stage">
       <header class="topbar">
         <div>
-          <h1 id="topbarTitle">Medición Guiada por Niveles</h1>
-          <p class="topbar__sub" id="topbarSub">Protocolo Plug &amp; Play en 2 niveles: Tamizaje Hg²⁺ (5 min) y Especiación UV-C CH₃Hg⁺ (+5–8 min).</p>
+          <h1 id="topbarTitle">Medición Guiada — Zona y AgNPs</h1>
+          <p class="topbar__sub" id="topbarSub">Paso Inicial (Foto de Zona y Volumen) → Nivel 1 Hg²⁺ (5 min) → Nivel 2 UV-C CH₃Hg⁺ (+5–8 min).</p>
         </div>
         <div class="topbar__right">
-          <span class="origin origin--matrix" id="headerMatrixPill">Matriz: Agua (1×)</span>
+          <span class="origin origin--matrix" id="headerMatrixPill">Agua (1×) • 20 m³</span>
           <span class="origin origin--real" id="originBadge">Modo Campo</span>
         </div>
       </header>
 
+      <!-- Pestañas superiores en móvil para acceso inmediato -->
+      <div class="top-tabs" role="tablist" aria-label="Pestañas principales">
+        <button type="button" class="is-active" data-view="measure" id="topTabMeasure">Medición</button>
+        <button type="button" data-view="risks" id="topTabRisks">Matriz de Riesgos</button>
+        <button type="button" data-view="priorities" id="topTabPriorities">Prioritarios</button>
+      </div>
+
       <main class="main" id="mainContent">
-        <!-- ==================== VISTA 1: MEDICIÓN GUIADA ==================== -->
+
+        <!-- ================================================================
+             PESTAÑA 1: MEDICIÓN (ZONA/VOLUMEN + NIVEL 1 + NIVEL 2 + DICTAMEN)
+             ================================================================ -->
         <section id="viewMeasure" class="view is-active">
 
           <!-- Barra de Escenarios Demo (Modo Jurado) -->
@@ -74,47 +84,47 @@
             <div class="demo-strip__top">
               <div>
                 <h3>Escenarios Demo Realistas (Prueba Rápida para Jurado)</h3>
-                <p class="small muted" style="margin:2px 0 0">Carga un vial sintético real en el Canvas (ROI 50×50 px) y ejecuta automáticamente el flujo por niveles:</p>
+                <p class="small muted" style="margin:2px 0 0">Carga zona con volumen + vial sintético real en Canvas (ROI 50×50 px) y ejecuta el flujo por niveles:</p>
               </div>
               <button type="button" class="btn btn--sm" id="btnResetSession">Reiniciar ensayo</button>
             </div>
             <div class="demo-grid">
               <button type="button" class="demo-btn" data-demo="clean_water">
                 <div class="demo-btn__head">
-                  <span class="tag tag--blue">Agua • 1×</span>
+                  <span class="tag tag--blue">Agua • 20 m³</span>
                   <span class="sem-dot sem-dot--ok" title="Verde"></span>
                 </div>
                 <strong>Agua Limpia (Río Alto)</strong>
-                <small>Tubo A RGB(234,194,32) • ~1.3 ppb → Finaliza en Nivel 1</small>
+                <small>RGB(234,194,32) • ~1.3 ppb → Finaliza en Nivel 1</small>
               </button>
 
               <button type="button" class="demo-btn" data-demo="mine_effluent">
                 <div class="demo-btn__head">
-                  <span class="tag tag--blue">Agua • 1×</span>
+                  <span class="tag tag--blue">Agua • 90 m³</span>
                   <span class="sem-dot sem-dot--bad" title="Rojo"></span>
                 </div>
                 <strong>Efluente Minero (Agua)</strong>
-                <small>Tubo A RGB(235,212,102) • ~44.4 ppb → Señal activa Nivel 2</small>
+                <small>RGB(235,212,102) • ~44.4 ppb → Señal activa Nivel 2</small>
               </button>
 
               <button type="button" class="demo-btn" data-demo="anoxic_sludge">
                 <div class="demo-btn__head">
-                  <span class="tag tag--cap-red">Lodo • 10×</span>
+                  <span class="tag tag--cap-red">Lodo • 660 m³</span>
                   <span class="sem-dot sem-dot--bad" title="Rojo"></span>
                 </div>
                 <strong>Lodo Anóxico (Poza Minera)</strong>
-                <small>Nivel 1 + Nivel 2 UV-C → Foco activo de CH₃Hg⁺</small>
+                <small>Nivel 1 + UV-C + Volumen → Carga g y Costo USD</small>
               </button>
             </div>
           </section>
 
-          <!-- Indicador Visual de Pasos (Stepper) -->
-          <nav class="stepper" aria-label="Pasos del procedimiento">
+          <!-- Stepper de 4 Pasos -->
+          <nav class="stepper" aria-label="Pasos de medición">
             <button type="button" class="step-tab is-current" data-step="0" id="stepTab0">
               <span class="step-tab__num">0</span>
               <span class="step-tab__text">
-                <strong>Matriz y EPP</strong>
-                <small>Preparación inicial</small>
+                <strong>Zona y Volumen</strong>
+                <small id="stepTab0Sub">Foto + m³ + Matriz</small>
               </span>
             </button>
             <button type="button" class="step-tab" data-step="1" id="stepTab1">
@@ -128,25 +138,25 @@
               <span class="step-tab__num">2</span>
               <span class="step-tab__text">
                 <strong>Nivel 2 • UV-C</strong>
-                <small id="stepTab2Sub">Bloqueado (solo +)</small>
+                <small id="stepTab2Sub">Solo positivos</small>
               </span>
             </button>
             <button type="button" class="step-tab" data-step="3" id="stepTab3" disabled>
               <span class="step-tab__num">3</span>
               <span class="step-tab__text">
                 <strong>Dictamen</strong>
-                <small>Semáforo y registro</small>
+                <small>Carga Hg y Costo</small>
               </span>
             </button>
           </nav>
 
-          <!-- SEÑAL DE ACTIVACIÓN NIVEL 2 (Se enciende automáticamente al detectar Amarillo/Rojo en Nivel 1) -->
+          <!-- SEÑAL DE ACTIVACIÓN NIVEL 2 -->
           <div class="level2-signal-banner hidden" id="level2SignalBanner" role="alert" aria-live="assertive">
             <div class="signal-left">
               <span class="signal-beacon" aria-hidden="true"></span>
               <div>
                 <span class="signal-kicker" id="signalKicker">SEÑAL DE ACTIVACIÓN — NIVEL 2 HABILITADO</span>
-                <p id="signalText">Se confirmó resultado positivo (Amarillo/Rojo) en Nivel 1. Proceda al Nivel 2 (Cámara UV-C 254 nm) para especiación de Metilmercurio (CH₃Hg⁺).</p>
+                <p id="signalText"></p>
               </div>
             </div>
             <button type="button" class="btn btn--bad" id="btnSignalGoLevel2">
@@ -154,35 +164,34 @@
             </button>
           </div>
 
-          <!-- ==================== PASO 0: MATRIZ Y MUESTREO ==================== -->
+          <!-- ==================== PASO INICIAL: MATRIZ + FOTO DE ZONA Y VOLUMEN ==================== -->
           <article class="panel panel--accent" id="stepPanel0">
             <div class="panel__head">
               <div class="panel__title-group">
                 <div class="badge-row">
-                  <span class="tag tag--gold">Paso 0 • Inicio</span>
-                  <span class="tag">Selección automática de factor y normativa</span>
+                  <span class="tag tag--gold">Paso Inicial • Antes del Tubo A</span>
+                  <span class="tag">Registro de Zona, Volumen (m³) y Matriz</span>
                 </div>
-                <h2>1. Selección de Matriz y Preparación de Muestra</h2>
-                <p class="panel__lead">Elija el tipo de muestra ambiental antes de iniciar el tamizaje. El sistema ajustará el factor de dilución, las unidades y los umbrales del semáforo.</p>
+                <h2>Paso Inicial: Registro de Zona y Volumen</h2>
+                <p class="panel__lead">Selecciona la matriz ambiental, registra la foto de la poza/río con un objeto de referencia y estima el área (m²) y volumen contaminado (m³).</p>
               </div>
             </div>
 
-            <!-- Guía de Procedimiento + Seguridad EPP (Paso 0) -->
+            <!-- Seguridad EPP y Muestreo -->
             <div class="guidance-grid">
               <div class="guide-box">
-                <div class="guide-box__title">📋 Procedimiento de Toma de Muestra</div>
+                <div class="guide-box__title">📋 Procedimiento de Campo</div>
                 <ol class="guide-list">
-                  <li><strong>Agua:</strong> Enjuague el frasco colector 2 veces con la misma fuente y tome la muestra a contracorriente evitando sedimentos flotantes.</li>
-                  <li><strong>Lodo / Sedimento:</strong> Recolecte la capa superficial anóxica (0–5 cm) con espátula limpia, pese 1 g y mezcle con 10 mL del <strong>Frasco 0 (Tapa Roja)</strong>.</li>
-                  <li>Etiquete la muestra con hora y ubicación exacta antes de pasar al Nivel 1.</li>
+                  <li><strong>Registro de zona:</strong> Fotografía la poza o cauce antes de agitar el sedimento para medir dimensiones limpias.</li>
+                  <li><strong>Agua:</strong> Toma la muestra a contracorriente evitando sólidos flotantes.</li>
+                  <li><strong>Lodo / Sedimento:</strong> 1 g de lodo + 10 mL <strong>Frasco 0 (Tapa Roja)</strong> (agitar 2 min, decantar 2 min, filtrar).</li>
                 </ol>
               </div>
               <div class="guide-box guide-box--safety">
-                <div class="guide-box__title">🦺 Recomendaciones de Seguridad y EPP</div>
+                <div class="guide-box__title">🦺 Seguridad y EPPs Obligatorios</div>
                 <ul class="guide-list">
-                  <li>Use <strong>guantes de nitrilo</strong> y <strong>lentes de seguridad</strong> en todo momento; evite contacto directo de agua o lodos de relave con la piel.</li>
-                  <li>En pozas mineras o bordes de río, use <strong>botas impermeables antideslizantes</strong> y trabaje acompañado.</li>
-                  <li>No ingiera alimentos ni se toque el rostro durante el muestreo; mantenga el Frasco 0 cerrado fuera de uso.</li>
+                  <li>Usa <strong>guantes de nitrilo</strong>, <strong>lentes de seguridad</strong> y <strong>botas impermeables</strong> cerca de relaves o pozas mineras.</li>
+                  <li>Evita pisar bordes inestables al colocar el objeto de referencia; trabaja acompañado.</li>
                 </ul>
                 <div class="epp-chips">
                   <span class="epp-chip">Guantes Nitrilo</span>
@@ -192,41 +201,150 @@
               </div>
             </div>
 
+            <!-- Selector de Matriz -->
             <div class="matrix-grid" role="radiogroup" aria-label="Tipo de matriz">
               <button type="button" class="matrix-card is-selected" data-matrix="water" id="btnMatrixWater" role="radio" aria-checked="true">
                 <div class="matrix-card__head">
                   <span class="matrix-card__title">Agua (Puntos calientes / Efluentes)</span>
                   <span class="tag tag--blue">Factor 1×</span>
                 </div>
-                <p>Descargas mineras, quebradas y fuentes superficiales. Alerta temprana de descargas de Hg²⁺.</p>
+                <p>Unidades: <strong>ppb (µg/L)</strong> • Carga Hg: <code>× 0.001</code> • Remediación ref.: <strong>$15/m³</strong>.</p>
                 <div class="badge-row">
-                  <span class="tag">Unidades: ppb (µg/L)</span>
                   <span class="tag">NB 512 / Ley 1333 RMCH</span>
                 </div>
               </button>
 
               <button type="button" class="matrix-card" data-matrix="sludge" id="btnMatrixSludge" role="radio" aria-checked="false">
                 <div class="matrix-card__head">
-                  <span class="matrix-card__title">Lodo / Sedimento Anóxico</span>
-                  <span class="tag tag--cap-red"><span class="cap-dot cap-dot--red"></span>Frasco 0 • Tapa Roja</span>
+                  <span class="matrix-card__title">Lodo / Sedimento (Frasco 0)</span>
+                  <span class="tag tag--cap-red"><span class="cap-dot cap-dot--red"></span>Tapa Roja • 10×</span>
                 </div>
-                <p>Sedimentos de pozas mineras y riberas donde se acumula mercurio móvil y metilmercurio (50–500+ ppb).</p>
+                <p>Unidades: <strong>ppb (µg/kg)</strong> • Carga Hg: <code>× 0.0014</code> (ρ ≈ 1.4 t/m³) • Remediación ref.: <strong>$85/m³</strong>.</p>
                 <div class="badge-row">
-                  <span class="tag tag--gold">Factor 10×</span>
-                  <span class="tag">Unidades: ppb (µg/kg base seca)</span>
-                  <span class="tag">CCME Canadá</span>
+                  <span class="tag">CCME Canadá (170 / 486 ppb)</span>
                 </div>
               </button>
             </div>
 
             <div class="sludge-protocol hidden" id="sludgeReminder" role="note">
-              <strong>Protocolo Obligatorio — Frasco 0 (Tapa Roja • Factor 10×)</strong>
-              1 g de lodo + 10 mL Frasco 0 → Agitar vigorosamente 2 min → Decantar 2 min → Filtrar el sobrenadante antes de dosificar al Tubo A.
+              <strong>Protocolo Frasco 0 — Tapa Roja (Factor 10×)</strong>
+              1 g de lodo + 10 mL Frasco 0 (agitar 2 min, decantar 2 min, filtrar).
+            </div>
+
+            <!-- BLOQUE FOTO DE ZONA Y CÁLCULO DE VOLUMEN -->
+            <div class="zone-section">
+              <h3>Foto de Zona y Estimación de Volumen Contaminado</h3>
+
+              <!-- Instrucciones desplegables para tomar la foto -->
+              <details class="photo-guide-details" open>
+                <summary>
+                  <span>📸 Instrucciones para tomar la foto de zona (3 pasos)</span>
+                  <span>▾</span>
+                </summary>
+                <ol>
+                  <li>Coloca un <strong>objeto de referencia</strong> en el borde (botella 30 cm o vara/pala de 1 m).</li>
+                  <li>Párate a <strong>3–5 metros</strong> e inclina el celular a <strong>~45°</strong> abarcando toda la poza o lodo.</li>
+                  <li><strong>Evita contraluz</strong> y asegúrate de ver los bordes completos.</li>
+                </ol>
+              </details>
+
+              <!-- Botones captura / subida / demo de foto de zona -->
+              <div class="capture-row">
+                <label class="btn btn--primary">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+                  <span>Tomar Foto de Zona</span>
+                  <input type="file" accept="image/*" capture="environment" id="cameraZoneInput" hidden />
+                </label>
+
+                <label class="btn">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+                  <span>Subir Foto</span>
+                  <input type="file" accept="image/*" id="uploadZoneInput" hidden />
+                </label>
+
+                <button type="button" class="btn btn--gold" id="btnLoadDemoZone">
+                  Cargar Imagen Demo de Zona
+                </button>
+              </div>
+
+              <!-- Canvas interactivo de zona + Controles de referencia y dimensiones -->
+              <div class="analysis-split">
+                <div class="canvas-frame">
+                  <canvas id="canvasZone" width="360" height="240" aria-label="Lienzo interactivo de zona y volumen"></canvas>
+                  <div class="canvas-bar">
+                    <span id="zoneCanvasCaption">Delimitación de zona • Escala de referencia</span>
+                    <span class="mono" id="zoneCanvasDimLabel">8.0 m × 5.0 m</span>
+                  </div>
+                </div>
+
+                <div class="zone-controls">
+                  <!-- Objeto de referencia -->
+                  <div class="slider-group">
+                    <div class="slider-head">
+                      <label>Objeto de Referencia en el Borde</label>
+                    </div>
+                    <div class="ref-pills" role="group" aria-label="Objeto de referencia">
+                      <button type="button" class="chip-btn" data-ref="0.3" data-ref-name="Botella 0.3 m">Botella 0.3 m</button>
+                      <button type="button" class="chip-btn is-active" data-ref="1.0" data-ref-name="Vara/Pala 1.0 m">Vara/Pala 1.0 m</button>
+                      <button type="button" class="chip-btn" data-ref="0.8" data-ref-name="Paso adulto 0.8 m">Paso adulto 0.8 m</button>
+                    </div>
+                    <div class="slider-hint" id="refEquivalenceHint">Equivalencia: ~8.0 varas de largo × ~5.0 varas de ancho</div>
+                  </div>
+
+                  <!-- Deslizador Largo -->
+                  <div class="slider-group">
+                    <div class="slider-head">
+                      <label for="zoneLengthRange">Largo estimado de la zona (m)</label>
+                      <input type="number" class="num-inline" id="zoneLengthNum" min="0.5" max="200" step="0.5" value="8" aria-label="Largo en metros" />
+                    </div>
+                    <input type="range" class="range-input" id="zoneLengthRange" min="1" max="60" step="0.5" value="8" />
+                  </div>
+
+                  <!-- Deslizador Ancho -->
+                  <div class="slider-group">
+                    <div class="slider-head">
+                      <label for="zoneWidthRange">Ancho estimado de la zona (m)</label>
+                      <input type="number" class="num-inline" id="zoneWidthNum" min="0.5" max="200" step="0.5" value="5" aria-label="Ancho en metros" />
+                    </div>
+                    <input type="range" class="range-input" id="zoneWidthRange" min="1" max="50" step="0.5" value="5" />
+                  </div>
+
+                  <!-- Profundidad promedio -->
+                  <div class="slider-group">
+                    <div class="slider-head">
+                      <label for="zoneDepthManual">Profundidad promedio (m)</label>
+                      <input type="number" class="num-inline" id="zoneDepthManual" min="0.05" max="20" step="0.1" value="0.5" aria-label="Profundidad en metros" />
+                    </div>
+                    <div class="depth-pills" role="group" aria-label="Profundidad rápida">
+                      <button type="button" class="chip-btn" data-depth="0.2">0.2 m</button>
+                      <button type="button" class="chip-btn is-active" data-depth="0.5">0.5 m</button>
+                      <button type="button" class="chip-btn" data-depth="1.0">1.0 m</button>
+                      <button type="button" class="chip-btn" data-depth="2.0">2.0 m</button>
+                    </div>
+                  </div>
+
+                  <!-- Resultados en tiempo real de Área y Volumen -->
+                  <div class="volume-kpis">
+                    <div class="vol-kpi">
+                      <span>Área Superficial</span>
+                      <strong class="mono" id="zoneAreaOut">40.0 m²</strong>
+                    </div>
+                    <div class="vol-kpi">
+                      <span>Volumen Estimado</span>
+                      <strong class="mono" id="zoneVolumeOut">20.0 m³</strong>
+                    </div>
+                    <div class="vol-kpi">
+                      <span>Remediación Ref.</span>
+                      <strong class="mono" id="zoneCostPreviewOut">$300 USD</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="step-footer">
-              <span class="small muted">Cuando tenga la muestra preparada, continúe al Nivel 1.</span>
-              <button type="button" class="btn btn--primary" id="btnGoStep1">Continuar al Nivel 1 (Tamizaje 5 min) →</button>
+              <span class="small muted">El volumen (m³) se integrará automáticamente al dictamen de AgNPs y Matriz de Riesgos.</span>
+              <button type="button" class="btn btn--primary" id="btnGoStep1">Continuar al Nivel 1 — Tubo A (5 min) →</button>
             </div>
           </article>
 
@@ -240,53 +358,49 @@
                 </div>
                 <h2>Nivel 1 — Tamizaje Rápido de Mercurio Inorgánico (Hg²⁺)</h2>
                 <p class="panel__lead">
-                  Cuantificación de mercurio inorgánico (Hg²⁺) en agua (puntos calientes y efluentes mineros) y mercurio móvil en lodos/sedimentos.
-                  <strong>Si el resultado es Verde (&lt; 5 ppb en agua / &lt; 50 ppb en lodo), la prueba finaliza aquí ahorrando tiempo y reactivos.</strong>
+                  Cuantificación de Hg²⁺ en agua y mercurio móvil en lodos/sedimentos.
+                  <strong>Si el resultado es Verde (&lt; 5 ppb en agua / &lt; 50 ppb en lodo), la prueba finaliza ahorrando tiempo y reactivos.</strong>
                 </p>
               </div>
             </div>
 
-            <!-- Guía de Procedimiento + Seguridad EPP (Nivel 1) -->
             <div class="guidance-grid">
               <div class="guide-box">
                 <div class="guide-box__title">🧪 Procedimiento — Tubo A (5 min)</div>
                 <ol class="guide-list">
-                  <li>Agregue la alícuota filtrada de muestra en el <strong>Tubo A (Tapa Amarilla)</strong> con nanopartículas de plata (AgNPs).</li>
-                  <li>Cierre bien, agite suavemente por inversión y espere <strong>5 minutos</strong> para completar la reacción redox Ag⁰/Hg²⁺.</li>
-                  <li>Coloque el tubo frente a una tarjeta blanca con luz difusa y tome la foto centrando el líquido dentro del <strong>recuadro verde (ROI 50×50 px)</strong>.</li>
+                  <li>Dosifique la alícuota filtrada en el <strong>Tubo A (Tapa Amarilla)</strong> con AgNPs amarillas.</li>
+                  <li>Cierre, agite suavemente y espere <strong>5 minutos</strong>.</li>
+                  <li>Fotografíe frente a fondo blanco con luz difusa centrando el líquido en la <strong>ROI 50×50 px</strong>.</li>
                 </ol>
               </div>
               <div class="guide-box guide-box--safety">
-                <div class="guide-box__title">🦺 Seguridad y Cuidado de Muestra (Nivel 1)</div>
+                <div class="guide-box__title">🦺 Seguridad y Cuidado de Muestra</div>
                 <ul class="guide-list">
-                  <li>Mantenga <strong>guantes de nitrilo y lentes de seguridad</strong> al abrir o cerrar el Tubo A.</li>
-                  <li>Evite burbujas o reflejos directos del sol sobre el vidrio: pueden alterar la saturación óptica (S).</li>
-                  <li><strong>Cero vertido al ambiente:</strong> guarde el tubo usado en la bolsa de residuos químicos del kit (contiene plata y trazas de mercurio).</li>
+                  <li>Use <strong>guantes de nitrilo y lentes de seguridad</strong>; evite derrames y reflejos directos.</li>
+                  <li><strong>Cero vertido:</strong> deposite el tubo usado en la bolsa sellada de residuos peligrosos del kit.</li>
                 </ul>
                 <div class="epp-chips">
                   <span class="epp-chip">Guantes Nitrilo</span>
                   <span class="epp-chip">Lentes Seguridad</span>
-                  <span class="epp-chip">Bolsa Residuos Peligrosos</span>
+                  <span class="epp-chip">Residuos Peligrosos</span>
                 </div>
               </div>
             </div>
 
-            <!-- Controles de Captura Tubo A -->
             <div class="capture-row">
               <label class="btn btn--primary">
                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
-                <span>Tomar Foto — Tubo A (Cámara)</span>
+                <span>Tomar Foto — Tubo A</span>
                 <input type="file" accept="image/*" capture="environment" id="cameraInputA" hidden />
               </label>
 
               <label class="btn">
                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
-                <span>Subir Imagen de Galería</span>
+                <span>Subir Imagen</span>
                 <input type="file" accept="image/*" id="uploadInputA" hidden />
               </label>
             </div>
 
-            <!-- Canvas + Telemetría Tubo A -->
             <div class="analysis-split">
               <div class="canvas-frame">
                 <canvas id="canvasA" width="320" height="220" aria-label="Lienzo de análisis ROI Tubo A"></canvas>
@@ -298,8 +412,8 @@
 
               <div>
                 <div class="telemetry-empty" id="telemetryEmptyA">
-                  Aún no se ha capturado el <strong>Tubo A</strong>.<br />
-                  Toma una foto, sube una imagen o selecciona un Escenario Demo arriba.
+                  Esperando captura del <strong>Tubo A (Nivel 1)</strong>.<br />
+                  Toma una foto, sube una imagen o usa un Escenario Demo arriba.
                 </div>
                 <div class="telemetry-box hidden" id="telemetryA">
                   <div class="swatch-compare">
@@ -335,7 +449,6 @@
               </div>
             </div>
 
-            <!-- Resultado de Compuerta Nivel 1 -->
             <div class="gate-box hidden" id="level1GateBanner" role="status">
               <div>
                 <strong id="gateTitle"></strong>
@@ -345,7 +458,7 @@
             </div>
 
             <div class="step-footer">
-              <button type="button" class="btn" id="btnBackStep0">← Volver a Paso 0 (Matriz)</button>
+              <button type="button" class="btn" id="btnBackStep0">← Volver a Zona y Volumen</button>
               <div class="badge-row">
                 <button type="button" class="btn hidden" id="btnUnlockLevel2">Desbloquear Nivel 2 manualmente</button>
                 <button type="button" class="btn btn--primary hidden" id="btnNextFromLevel1">Continuar →</button>
@@ -364,37 +477,34 @@
                 </div>
                 <h2>Nivel 2 — Especiación de Metilmercurio (CH₃Hg⁺)</h2>
                 <p class="panel__lead">
-                  Se activa la cámara UV-C (254 nm) principalmente en lodos y sedimentos anóxicos, donde el metilmercurio (CH₃Hg⁺) se acumula en concentraciones medibles por AgNPs (50 a 500+ ppb).
+                  Se activa la cámara UV-C (254 nm) principalmente en lodos y sedimentos anóxicos, donde el CH₃Hg⁺ se acumula en concentraciones medibles por AgNPs (50 a 500+ ppb).
                 </p>
               </div>
             </div>
 
-            <!-- Nota de Rigor Técnico Obligatoria -->
             <div class="rigor-note" role="note">
               <strong>Nota de rigor técnico:</strong> En agua de río abierta el CH₃Hg⁺ suele estar en partes por trillón (<strong>0.001 a 0.02 ppb</strong>), por debajo del límite de detección portátil; por ello, en agua el kit actúa como <strong>alerta temprana de descargas de Hg²⁺</strong> y en lodos identifica <strong>focos activos de metilación</strong>.
             </div>
 
-            <!-- Guía de Procedimiento + Seguridad UV-C y EPP (Nivel 2) -->
             <div class="guidance-grid">
               <div class="guide-box">
-                <div class="guide-box__title">⚡ Procedimiento — Foto-oxidación UV-C (+5 a 8 min)</div>
+                <div class="guide-box__title">⚡ Procedimiento — Foto-oxidación UV-C (+5–8 min)</div>
                 <ol class="guide-list">
-                  <li>Transfiera una segunda alícuota filtrada al <strong>Tubo B (Tapa Morada, cuarzo/UV)</strong>.</li>
-                  <li>Coloque el Tubo B dentro de la <strong>cámara UV-C (254 nm)</strong>, cierre la tapa de seguridad e irradie durante <strong>5 a 8 minutos</strong> para convertir CH₃Hg⁺ → Hg²⁺.</li>
-                  <li>Transfiera el contenido irradiado al <strong>Tubo C (Tapa Naranja con AgNPs)</strong>, agite y fotografíe para cuantificar <strong>Hg Total</strong> y obtener <code>CH₃Hg⁺ = max(0, Hg_total − Hg²⁺)</code>.</li>
+                  <li>Transfiera una alícuota filtrada al <strong>Tubo B (Tapa Morada)</strong>.</li>
+                  <li>Irradie en la <strong>cámara UV-C (254 nm) cerrada</strong> durante 5 a 8 minutos (CH₃Hg⁺ → Hg²⁺).</li>
+                  <li>Transfiera al <strong>Tubo C (Tapa Naranja con AgNPs)</strong> y fotografíe para calcular <code>CH₃Hg⁺ = max(0, Hg_total − Hg²⁺)</code>.</li>
                 </ol>
               </div>
               <div class="guide-box guide-box--uvc-danger">
-                <div class="guide-box__title">☢️ Seguridad Radiación UV-C (254 nm) y EPP</div>
+                <div class="guide-box__title">☢️ Seguridad Radiación UV-C y EPP</div>
                 <ul class="guide-list">
-                  <li><strong>¡PELIGRO UV-C!</strong> Nunca mire directamente la lámpara UV-C (254 nm) ni abra la cámara mientras esté encendida (provoca quemadura corneal y cutánea).</li>
-                  <li>Use obligatoriamente <strong>lentes con filtro UV</strong> y <strong>guantes de nitrilo</strong> al manipular muestras con sospecha de metilmercurio (neurotoxina de absorción dérmica).</li>
-                  <li>Confine los tubos B y C en el contenedor sellado de residuos peligrosos al concluir.</li>
+                  <li><strong>¡PELIGRO UV-C 254 nm!</strong> Nunca mire la lámpara ni abra la cámara encendida.</li>
+                  <li>Use <strong>lentes con filtro UV</strong> y <strong>guantes de nitrilo</strong> (el metilmercurio se absorbe por piel).</li>
                 </ul>
                 <div class="epp-chips">
                   <span class="epp-chip">Lentes Filtro UV</span>
                   <span class="epp-chip">Guantes Nitrilo</span>
-                  <span class="epp-chip">Cámara UV Cerrada</span>
+                  <span class="epp-chip">Cámara Cerrada</span>
                 </div>
               </div>
             </div>
@@ -409,7 +519,7 @@
 
                 <label class="btn">
                   <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
-                  <span>Subir Imagen de Galería</span>
+                  <span>Subir Imagen</span>
                   <input type="file" accept="image/*" id="uploadInputC" hidden />
                 </label>
               </div>
@@ -425,8 +535,7 @@
 
                 <div>
                   <div class="telemetry-empty" id="telemetryEmptyC">
-                    Esperando lectura del <strong>Tubo C (Post UV-C 254 nm)</strong>.<br />
-                    Tras irradiar el Tubo B, capture el Tubo C para calcular Hg Total y CH₃Hg⁺.
+                    Esperando lectura del <strong>Tubo C (Post UV-C 254 nm)</strong>.
                   </div>
                   <div class="telemetry-box hidden" id="telemetryC">
                     <div class="swatch-compare">
@@ -465,23 +574,23 @@
 
             <div class="step-footer">
               <button type="button" class="btn" id="btnBackStep1">← Volver al Nivel 1</button>
-              <button type="button" class="btn btn--primary" id="btnGoStep3">Ver Dictamen Final y Registrar →</button>
+              <button type="button" class="btn btn--primary" id="btnGoStep3">Ver Dictamen, Carga Hg y Costo →</button>
             </div>
           </article>
 
-          <!-- ==================== PASO 3: DICTAMEN FINAL Y REGISTRO ==================== -->
+          <!-- ==================== PASO 3: DICTAMEN, CARGA TOTAL DE Hg Y REMEDIACIÓN ==================== -->
           <article class="panel panel--accent hidden" id="stepPanel3" aria-live="polite">
             <div class="panel__head">
               <div class="panel__title-group">
                 <div class="badge-row">
-                  <span class="tag tag--gold">Paso 3 • Dictamen de Campo</span>
+                  <span class="tag tag--gold">Paso 3 • Dictamen Integral</span>
                   <span class="tag" id="resultLevelBadge">Nivel 1</span>
                 </div>
-                <h2 id="resultTitle">Dictamen Normativo y Especiación</h2>
+                <h2 id="resultTitle">Dictamen Normativo e Impacto en Sitio</h2>
               </div>
             </div>
 
-            <!-- Semáforo Normativo -->
+            <!-- Semáforo -->
             <div class="semaphore-card semaphore-card--ok" id="semaphoreBanner">
               <div>
                 <span class="semaphore-pill" id="semaphoreBadge">VERDE</span>
@@ -495,7 +604,7 @@
               </div>
             </div>
 
-            <!-- KPIs -->
+            <!-- KPIs de Concentración -->
             <div class="kpi-row">
               <div class="kpi">
                 <span class="kpi__label">Hg²⁺ Inorgánico (Nivel 1)</span>
@@ -511,6 +620,25 @@
                 <span class="kpi__label">CH₃Hg⁺ Metilmercurio</span>
                 <strong class="kpi__val mono" id="kpiMethyl">—</strong>
                 <span class="kpi__unit" id="kpiUnit3">ppb (µg/L)</span>
+              </div>
+            </div>
+
+            <!-- KPIs de Volumen, Carga Total de Hg (g) y Costo Estimado de Remediación (USD) -->
+            <div class="kpi-row kpi-row--impact">
+              <div class="kpi">
+                <span class="kpi__label">Volumen Afectado (Zona)</span>
+                <strong class="kpi__val mono" id="kpiVolume">—</strong>
+                <span class="kpi__unit" id="kpiAreaSub">Área: — m²</span>
+              </div>
+              <div class="kpi kpi--bad">
+                <span class="kpi__label">Carga Total Estimada de Hg</span>
+                <strong class="kpi__val mono" id="kpiHgMass">—</strong>
+                <span class="kpi__unit" id="kpiMassFormula">Vol × Conc × 0.001</span>
+              </div>
+              <div class="kpi kpi--gold">
+                <span class="kpi__label">Costo Estimado Remediación</span>
+                <strong class="kpi__val mono" id="kpiRemediationCost">—</strong>
+                <span class="kpi__unit" id="kpiCostRate">Tarifa ref.: $15/m³</span>
               </div>
             </div>
 
@@ -530,16 +658,16 @@
               </div>
             </div>
 
-            <!-- Seguridad de Cierre y Cadena de Custodia -->
-            <div class="guide-box guide-box--safety" style="margin-top:16px">
+            <!-- Seguridad de Cierre -->
+            <div class="guide-box guide-box--safety" style="margin-top:14px">
               <div class="guide-box__title">🦺 Cierre Seguro y Cadena de Custodia</div>
               <ul class="guide-list">
-                <li><strong>Positivos (Amarillo/Rojo):</strong> Conserve una contra-muestra refrigerada (4 °C, acidificada según protocolo) para envío a laboratorio acreditado (<strong>CV-AAS / ICP-MS</strong>).</li>
-                <li>Retire los guantes evitando tocar el exterior contaminado, deposite todos los viales en el contenedor de residuos peligrosos y lávese las manos con agua limpia y jabón.</li>
+                <li><strong>Positivos (Amarillo/Rojo):</strong> Conserve contra-muestra refrigerada (4 °C) para envío a laboratorio acreditado (<strong>CV-AAS / ICP-MS</strong>).</li>
+                <li>Deposite todos los viales en el contenedor de residuos peligrosos y lávese las manos tras retirar los guantes.</li>
               </ul>
             </div>
 
-            <!-- Formulario Guardar -->
+            <!-- Guardar en Matriz y Ranking de Prioritarios -->
             <form class="save-form" id="saveMeasurementForm">
               <div class="field">
                 <label for="inputLocation">Ubicación / Cuenca / Punto de Muestreo</label>
@@ -547,155 +675,155 @@
               </div>
               <div class="field">
                 <label for="inputNotes">Observaciones de Campo (opcional)</label>
-                <input type="text" id="inputNotes" placeholder="Ej. Turbidez alta, sedimento oscuro, pH 6.7" maxlength="120" />
+                <input type="text" id="inputNotes" placeholder="Ej. Poza anóxica oscura, pH 6.7" maxlength="120" />
               </div>
               <div class="field field--full">
                 <button type="submit" class="btn btn--ok">
                   <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.707 10.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V6h5a2 2 0 012 2v7a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h5v5.586l-1.293-1.293zM9 4a1 1 0 012 0v2H9V4z"/></svg>
-                  <span>Guardar Medición en Historial Local</span>
+                  <span>Guardar Sitio en Matriz de Riesgos y Prioritarios</span>
                 </button>
               </div>
             </form>
 
             <div class="step-footer">
               <button type="button" class="btn" id="btnBackFromResult">← Revisar medición</button>
-              <button type="button" class="btn btn--gold" id="btnNewMeasurement">Iniciar nueva muestra</button>
+              <div class="badge-row">
+                <button type="button" class="btn" id="btnJumpToMatrix">Ver en Matriz 3×3</button>
+                <button type="button" class="btn btn--gold" id="btnNewMeasurement">Nueva muestra</button>
+              </div>
             </div>
           </article>
+
+          <!-- Curva de Calibración SVG desplegable -->
+          <details class="calib-details">
+            <summary>
+              <div>
+                <h3>Referencia Técnica • AgNPs Amarillas (R² = 0.992)</h3>
+                <strong style="font-size:14.5px">Ver Curva de Calibración en Vivo y Ecuaciones de Carga</strong>
+              </div>
+              <span>▾</span>
+            </summary>
+            <div class="calib-body grid grid--scatter">
+              <div class="chart-box">
+                <svg id="calibrationChart" viewBox="0 0 360 190" role="img" aria-label="Curva de calibración lineal ΔS versus concentración de Hg"></svg>
+              </div>
+              <div class="eq-card mono">
+                <div><strong>Blanco AgNPs:</strong> RGB(235, 195, 30) → S = 87.2%</div>
+                <div><strong>ΔS</strong> = max(0, 87.2 − S<sub>muestra</sub>)</div>
+                <div><strong>C<sub>final</sub></strong> = ΔS × 1.45 × f<sub>matriz</sub> (1 Agua | 10 Lodo)</div>
+                <div><strong>CH₃Hg⁺</strong> = max(0, Hg<sub>total</sub> − Hg²⁺)</div>
+                <div><strong>Carga Hg (g):</strong> Vol × Conc × 0.001 (Agua) | × 0.0014 (Lodo)</div>
+                <div><strong>Remediación (USD):</strong> Vol × $15 (Agua) | × $85 (Lodo)</div>
+              </div>
+            </div>
+          </details>
         </section>
 
-        <!-- ==================== VISTA 2: HISTORIAL Y EXPORTACIÓN CSV ==================== -->
-        <section id="viewHistory" class="view">
+        <!-- ================================================================
+             PESTAÑA 2: MATRIZ DE RIESGOS (3×3 INTERACTIVA)
+             ================================================================ -->
+        <section id="viewRisks" class="view">
+          <!-- Resumen Acumulado de Cuenca -->
+          <div class="portfolio-kpis" id="riskPortfolioKpis"></div>
+
+          <div class="risk-layout">
+            <!-- Matriz 3x3 -->
+            <article class="panel panel--accent">
+              <div class="panel__head">
+                <div class="panel__title-group">
+                  <h3>Evaluación Integrada de Impacto</h3>
+                  <h2>Matriz de Riesgos 3×3 (Severidad vs. Volumen)</h2>
+                  <p class="panel__lead">Toca cualquier celda o pin de sitio para inspeccionar su carga de mercurio (g), metilación y acción recomendada.</p>
+                </div>
+              </div>
+
+              <div class="risk-matrix-wrap">
+                <!-- Eje Y: Severidad -->
+                <div class="axis-y-col" aria-label="Eje Y Severidad">
+                  <div class="axis-y-label">
+                    <strong>Alta</strong>
+                    <small>Rojo o presencia de CH₃Hg⁺</small>
+                  </div>
+                  <div class="axis-y-label">
+                    <strong>Media</strong>
+                    <small>Amarillo (Alerta)</small>
+                  </div>
+                  <div class="axis-y-label">
+                    <strong>Baja</strong>
+                    <small>Verde (Seguro)</small>
+                  </div>
+                </div>
+
+                <!-- 9 Celdas 3×3 -->
+                <div class="risk-grid-3x3" id="riskMatrixGrid" role="grid" aria-label="Matriz de riesgos 3 por 3"></div>
+              </div>
+
+              <!-- Eje X: Magnitud / Volumen -->
+              <div class="axis-x-row">
+                <div></div>
+                <div class="axis-x-labels" aria-label="Eje X Volumen afectado">
+                  <div><strong>Pequeño</strong><small>&lt; 50 m³</small></div>
+                  <div><strong>Mediano</strong><small>50 – 500 m³</small></div>
+                  <div><strong>Grande</strong><small>&gt; 500 m³</small></div>
+                </div>
+              </div>
+
+              <div class="risk-legend">
+                <span class="legend-swatch"><i style="background:var(--ok-soft);border-color:var(--ok)"></i> Bajo</span>
+                <span class="legend-swatch"><i style="background:var(--mid-soft);border-color:var(--mid)"></i> Moderado</span>
+                <span class="legend-swatch"><i style="background:var(--high-soft);border-color:var(--high)"></i> Alto</span>
+                <span class="legend-swatch"><i style="background:var(--bad-soft);border-color:var(--bad)"></i> Crítico</span>
+              </div>
+            </article>
+
+            <!-- Panel de Detalle Interactivo al tocar celda o sitio -->
+            <aside class="risk-detail-panel" id="riskDetailPanel" aria-live="polite">
+              <h3>Detalle de Sitio / Cuadrante</h3>
+              <h2 style="margin-top:4px">Selecciona un sitio en la matriz</h2>
+              <p class="small muted" style="margin-top:6px">Al tocar un pin o una celda verás el volumen (m³), Hg²⁺, CH₃Hg⁺, carga total de Hg (g), costo de remediación y acción recomendada.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PESTAÑA 3: PRIORITARIOS (RANKING Y VALOR EN EL LUGAR)
+             ================================================================ -->
+        <section id="viewPriorities" class="view">
           <article class="panel panel--accent">
             <div class="toolbar">
               <div>
-                <h3>Registro de Monitoreo Local (localStorage)</h3>
-                <h2>Historial de Cuencas y Exportación</h2>
+                <h3>Índice de Prioridad 0–100 (45% Hg Total • 30% CH₃Hg⁺ • 25% Volumen)</h3>
+                <h2>Ranking de Sitios Prioritarios y Valor Económico</h2>
               </div>
               <div class="badge-row">
                 <button type="button" class="btn btn--sm" id="btnRestoreDemoHistory">Restaurar demo Bolivia</button>
-                <button type="button" class="btn btn--primary" id="btnExportCsv">
+                <button type="button" class="btn btn--primary" id="btnExportPriorityCsv">
                   <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-                  <span>Exportar CSV</span>
+                  <span>Exportar Reporte Completo CSV</span>
                 </button>
               </div>
             </div>
 
-            <div class="summary-strip" id="historySummary"></div>
+            <!-- KPIs Económicos del Ranking -->
+            <div class="portfolio-kpis" id="prioritySummaryKpis" style="margin-top:14px"></div>
 
-            <div class="filter-group" style="margin-top:12px" role="group" aria-label="Filtrar historial">
+            <!-- Filtros -->
+            <div class="filter-group" style="margin-top:14px" role="group" aria-label="Filtrar sitios prioritarios">
               <button type="button" class="filter-btn is-active" data-filter="all">Todos</button>
+              <button type="button" class="filter-btn" data-filter="critical">Crítico / Alto</button>
               <button type="button" class="filter-btn" data-filter="water">Agua</button>
               <button type="button" class="filter-btn" data-filter="sludge">Lodo / Sedimento</button>
-              <button type="button" class="filter-btn" data-filter="red">Peligro Rojo</button>
             </div>
           </article>
 
-          <div id="historyList" class="history-list"></div>
+          <div id="priorityList" class="priority-list"></div>
         </section>
 
-        <!-- ==================== VISTA 3: CALIBRACIÓN, NORMATIVA Y EPP ==================== -->
-        <section id="viewProtocol" class="view">
-          <div class="grid grid--scatter">
-            <article class="panel panel--accent">
-              <h3>Curva de Calibración Óptica (AgNPs Amarillas)</h3>
-              <h2 style="margin-top:4px">Modelo Lineal en Tiempo Real (R² = 0.992)</h2>
-              <p class="small muted" style="margin:4px 0 12px">Los puntos del ensayo activo (Tubo A y Tubo C) se proyectan en vivo sobre la recta de calibración.</p>
-              <div class="chart-box">
-                <svg id="calibrationChart" viewBox="0 0 360 190" role="img" aria-label="Curva de calibración lineal ΔS versus concentración de Hg en ppb"></svg>
-              </div>
-            </article>
-
-            <article class="panel">
-              <h3>Ecuaciones del Modelo</h3>
-              <h2 style="margin:4px 0 12px">Conversión RGB → HSV → ppb</h2>
-              <div class="eq-card mono">
-                <div><strong>Blanco AgNPs:</strong> RGB(235, 195, 30) → S<sub>blanco</sub> = 87.2%</div>
-                <div><strong>ROI Canvas:</strong> 50×50 px (2,500 píxeles reales)</div>
-                <div><strong>ΔS</strong> = max(0, 87.2 − S<sub>muestra</sub>)</div>
-                <div><strong>C<sub>extracto</sub> (ppb)</strong> = ΔS × 1.45 &nbsp;(R² = 0.992)</div>
-                <div><strong>C<sub>final</sub></strong> = C<sub>extracto</sub> × f<sub>matriz</sub></div>
-                <div><strong>f<sub>matriz</sub>:</strong> 1 (Agua µg/L) | 10 (Lodo µg/kg)</div>
-                <div><strong>CH₃Hg⁺</strong> = max(0, Hg<sub>total</sub> − Hg²⁺)</div>
-              </div>
-            </article>
-          </div>
-
-          <article class="panel">
-            <h3>Normativa Aplicada</h3>
-            <h2 style="margin:4px 0 10px">Umbrales del Semáforo de Decisión (Bolivia e Internacional)</h2>
-            <table class="norm-table">
-              <thead>
-                <tr>
-                  <th>Matriz y Referencia</th>
-                  <th>Verde</th>
-                  <th>Amarillo</th>
-                  <th>Rojo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Agua (µg/L = ppb)</strong><br /><span class="small muted">NB 512 (1 ppb potable) • Ley 1333 RMCH (1–2 ppb)</span></td>
-                  <td><strong style="color:var(--ok)">&lt; 5 ppb</strong><br /><span class="small">Sin contaminación aguda. Finaliza en Nivel 1 (5% auditoría NB 512).</span></td>
-                  <td><strong style="color:var(--mid)">5 – 20 ppb</strong><br /><span class="small">Supera RMCH (1–2 ppb). Monitorear fuente y habilita Nivel 2.</span></td>
-                  <td><strong style="color:var(--bad)">&gt; 20 ppb</strong><br /><span class="small">Descarga severa. Envío obligatorio a lab (CV-AAS/ICP-MS).</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Lodo / Sedimento (µg/kg base seca)</strong><br /><span class="small muted">CCME Canadá (ISQG: 170 ppb • PEL: 486 ppb)</span></td>
-                  <td><strong style="color:var(--ok)">&lt; 50 ppb</strong><br /><span class="small">Bajo riesgo en sedimento. Finaliza en Nivel 1.</span></td>
-                  <td><strong style="color:var(--mid)">50 – 170 ppb</strong><br /><span class="small">Alerta en sedimento. Activar Nivel 2 (UV-C) para metilación.</span></td>
-                  <td><strong style="color:var(--bad)">&gt; 170 ppb</strong><br /><span class="small">Supera umbral CCME. Activar Nivel 2 (UV-C) y enviar a lab.</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </article>
-
-          <article class="panel">
-            <h3>Código de Tapas y Bioseguridad del Kit</h3>
-            <h2 style="margin:4px 0 10px">Guía Rápida de Campo y EPPs</h2>
-            <table class="norm-table">
-              <thead>
-                <tr>
-                  <th>Contenedor</th>
-                  <th>Tapa</th>
-                  <th>Etapa y Función</th>
-                  <th>EPP Mínimo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Frasco 0</strong></td>
-                  <td><span class="tag tag--cap-red"><span class="cap-dot cap-dot--red"></span>Roja</span></td>
-                  <td>Paso 0 (solo Lodo): 1 g lodo + 10 mL (agitar 2 min, decantar 2 min, filtrar).</td>
-                  <td>Guantes nitrilo, lentes, botas.</td>
-                </tr>
-                <tr>
-                  <td><strong>Tubo A</strong></td>
-                  <td><span class="tag tag--cap-yellow"><span class="cap-dot cap-dot--yellow"></span>Amarilla</span></td>
-                  <td>Nivel 1 (100% muestras, 5 min): Tamizaje rápido Hg²⁺ con AgNPs.</td>
-                  <td>Guantes nitrilo, lentes de seguridad.</td>
-                </tr>
-                <tr>
-                  <td><strong>Tubo B</strong></td>
-                  <td><span class="tag tag--cap-purple"><span class="cap-dot cap-dot--purple"></span>Morada</span></td>
-                  <td>Nivel 2 (solo positivos, +5–8 min): Foto-oxidación en cámara UV-C 254 nm.</td>
-                  <td><strong>Lentes filtro UV</strong>, cámara cerrada, guantes.</td>
-                </tr>
-                <tr>
-                  <td><strong>Tubo C</strong></td>
-                  <td><span class="tag tag--cap-orange"><span class="cap-dot cap-dot--orange"></span>Naranja</span></td>
-                  <td>Nivel 2: Medición de Hg Total tras UV-C → cálculo de CH₃Hg⁺.</td>
-                  <td>Guantes nitrilo, bolsa residuos peligrosos.</td>
-                </tr>
-              </tbody>
-            </table>
-          </article>
-        </section>
       </main>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
